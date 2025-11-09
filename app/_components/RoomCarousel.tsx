@@ -1,11 +1,11 @@
 "use client";
 
 import {
-    Carousel,
-    CarouselContent,
-    CarouselItem,
-    CarouselNext,
-    CarouselPrevious,
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
 } from "@/components/ui/carousel";
 import RoomCard from "./RoomCard";
 
@@ -19,7 +19,6 @@ export type RoomItem = {
   type?: string;
   amenities?: string[];
   description?: string;
-  createdAt?: string | Date | null;
 };
 
 export default function RoomCarousel({ rooms }: { rooms: RoomItem[] }) {
@@ -61,7 +60,6 @@ export default function RoomCarousel({ rooms }: { rooms: RoomItem[] }) {
                 type={r.type}
                 amenities={r.amenities}
                 description={r.description}
-                createdAt={r.createdAt ?? null}
               />
             </CarouselItem>
           ))}

@@ -9,7 +9,6 @@ export default async function RoomsPage() {
   const docs = await db
     .collection("rooms")
     .find({})
-    .sort({ createdAt: -1 })
     .toArray();
 
   const items: RoomItem[] = docs.map((d: Document) => ({
@@ -22,7 +21,6 @@ export default async function RoomsPage() {
     amenities: (d.amenities as string[]) ?? [],
     description: d.description as string | undefined,
     rating: (d.rating as number | undefined) ?? 5,
-    createdAt: (d.createdAt as string | Date | undefined) ?? null,
   }));
 
   return (
